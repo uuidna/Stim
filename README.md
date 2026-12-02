@@ -1,0 +1,16 @@
+# Stim · QPU Adapter
+
+A fast stabilizer circuit library.
+
+- **Upstream model**: <https://github.com/quantumlib/Stim>
+- **Primary language**: C++
+- **QPU endpoint**: <https://qpu.uuidna.com/api/mcp>
+- **QPU tools**: `quantum-error-correction`, `algorithm`
+- **QPU register address**: `fbab0a0b-f02e-5c9c-90e6-0773b9a0399b`
+
+## Test
+
+```bash
+npm run test:native   # make test
+npm test              # node --test tests/adapter.test.ts
+```
