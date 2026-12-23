@@ -1,25 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertProofReceipt, callQpuTool, callQpuToolExpectError, getQuantumlibEntry, listQpuTools, REPOSITORY, runModelProbe } from "../src/index.ts";
+import { existsSync } from "node:fs";
+import { gottesmanKnill, quantumlibMetadata, REPOSITORY } from "../src/index.ts";
 
-test(`${REPOSITORY} TypeScript adapter connects cleanly and tests all mapped tools`, async () => {
-  const { tools } = await listQpuTools();
-  assert.ok(tools.some((t) => t.name === "quantum-error-correction") && tools.some((t) => t.name === "algorithm"));
-  const meta = await getQuantumlibEntry();
-  assert.equal(meta.structuredContent.repositories[0].sealed, true);
-  assertProofReceipt(meta);
-
-  const probe = await runModelProbe();
-  assertProofReceipt(probe);
-  assert.equal(probe.structuredContent.classical, true);
-
-  const steane = await callQpuTool("algorithm", { name: "steane" });
-  assertProofReceipt(steane);
-  assert.equal(steane.structuredContent.corrected, 14);
-
-  const qec = await callQpuTool("quantum-error-correction", { code: "bit_flip", channel: "depolarize", sweep: [0.01, 0.05, 0.1] });
-  assertProofReceipt(qec);
-  assert.equal((qec.structuredContent.sweep as unknown[]).length, 3);
-
-  await callQpuToolExpectError("quantum-error-correction", { code: "bit_flip", channel: "bit_flip", p: 2.5 });
+test(`${REPOSITORY} TypeScript adapter computes locally through upstream Stim`, () => {
+  assert.equal(quantumlibMetadata().package, "stim");
+  const gk = gottesmanKnill(10);
+  assert.equal(gk.stabilizerBits, 210);
+  assert.equal(gk.tableauBits, 420);
+  assert.equal(gk.amplitudes, 1024);
+  assert.equal(new Set(gottesmanKnill(4, 3).measurements).size, 1);
+  assert.throws(() => gottesmanKnill(0), /at least 1/);
+  assert.equal(existsSync(new URL("../src/mcp-client.ts", import.meta.url)), false);
 });

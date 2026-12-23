@@ -4,13 +4,11 @@ A fast stabilizer circuit library.
 
 - **Upstream model**: <https://github.com/quantumlib/Stim>
 - **Primary language**: C++
-- **QPU endpoint**: <https://qpu.uuidna.com/api/mcp>
-- **QPU tools**: `quantum-error-correction`, `algorithm`
-- **QPU register address**: `fbab0a0b-f02e-5c9c-90e6-0773b9a0399b`
+- **Computed by**: the upstream `stim` package, locally (`gottesman_knill`: `stim.TableauSimulator`); no network call
 
 ## Test
 
 ```bash
-npm run test:native   # make test
+npm run test:native   # PYTHONPATH=src ${PYTHON:-python3} -m unittest discover -s tests -v (Python ≥ 3.10 with stim installed)
 npm test              # node --test tests/adapter.test.ts
 ```

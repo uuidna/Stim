@@ -1,0 +1,10 @@
+[project]
+name = "stim-qpu"
+version = "1.1.1"
+description = "A fast stabilizer circuit library. \u2014 local adapter over upstream Stim"
+requires-python = ">=3.10"
+dependencies = ["stim>=1.16"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
