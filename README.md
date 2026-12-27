@@ -14,3 +14,7 @@ A fast stabilizer circuit library.
 npm run test:native   # make test
 npm test              # node --test tests/adapter.test.ts
 ```
+
+## Licence
+
+CC-BY-NC-ND-4.0, the licence of the qpu service ([LICENSE](LICENSE)).
